@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout>
+	<section class="relative flex min-h-svh items-center justify-center px-5 py-24 sm:px-8">
+		<div class="mx-auto max-w-xl text-center" data-hero>
+			<div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-accent to-accent-2 text-ink shadow-[0_16px_45px_-12px_rgba(34,211,238,0.6)]">
+				<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+			</div>
+
+			<h1 class="mt-7 font-display text-4xl font-semibold text-white sm:text-6xl">
+				¡Mensaje <span class="text-gradient">enviado!</span>
+			</h1>
+
+			<p class="mx-auto mt-4 max-w-md leading-relaxed text-slate-400">
+				Gracias por escribirme. Ya me llegó tu mensaje y te voy a responder a la brevedad al
+				correo que dejaste.
+			</p>
+
+			<div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+				<a href="/" class="btn-primary">Volver al inicio</a>
+				<a href="/#proyectos" class="btn-ghost">Ver proyectos</a>
+			</div>
+		</div>
+	</section>
+</Layout>

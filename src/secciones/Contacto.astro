@@ -1,39 +1,61 @@
-<section id="contacto" class="min-h-svh flex flex-col bg-[#f4f4f4] pb-50">
-    <div class="titulo-seccion flex justify-center items-center mt-20">
-        <h2 class="text-4xl font-bold">Contáctame</h2>
-    </div>
+<section id="contacto" class="relative py-24 sm:py-32">
+	<div class="mx-auto max-w-7xl px-5 sm:px-8">
+		<div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start lg:gap-16">
+			<div data-reveal>
+				<span class="eyebrow">03 · Contacto</span>
+				<h2 class="mt-4 font-display text-4xl font-semibold text-white sm:text-6xl">¿Hablamos?</h2>
+				<p class="mt-5 max-w-md leading-relaxed text-slate-400">
+					Disponible para colaborar en proyectos y nuevas propuestas laborales. No dudes en
+					enviarme un mensaje o escribirme directamente.
+				</p>
 
-    <div class="subtitulo-seccion">
-        <p class="text-center text-lg mt-6 text-gray-600">Disponible para colaborar en proyectos y nuevas propuestas laborales. No dudes en enviarme algun mensaje.</p>
-    </div>
+				<a
+					href="mailto:cocohernandezmiguel@gmail.com"
+					class="group mt-8 inline-flex max-w-full items-center gap-3 font-display text-lg text-white sm:text-2xl"
+				>
+					<span class="break-all">cocohernandezmiguel@gmail.com</span>
+					<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-accent transition group-hover:translate-x-1" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+				</a>
 
-    <div class="container-formulario mt-20 flex flex-col justify-center items-center">
-        <div class="formulario w-[80%] lg:w-[60%] p-12 bg-white rounded-lg shadow-lg">
-            <form name="contacto" method="POST" data-netlify="true">
-                <div class="titulo-formulario mb-8">
-                    <h3 class="font-bold text-2xl text-center">Envía un mensaje</h3>
-                </div>
+				<div class="mt-8 flex flex-wrap gap-3">
+					<a href="https://github.com/MiguelCocoHdez" target="_blank" rel="noreferrer" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300 transition hover:border-accent/50 hover:text-white">GitHub</a>
+					<a href="https://www.linkedin.com/in/miguel-coco-hernandez-540394355" target="_blank" rel="noreferrer" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300 transition hover:border-accent/50 hover:text-white">LinkedIn</a>
+					<a href="tel:+34662295562" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300 transition hover:border-accent/50 hover:text-white">+34 662 29 55 62</a>
+				</div>
+			</div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 md:gap-10">
-                    <div class="flex flex-col mb-4">
-                        <label class="font-semibold">Nombre</label>
-                        <input name="nombre" class="border-1 border-gray-300 rounded-lg p-2 bg-gray-50 mt-2" type="text" required>
-                    </div>
-                    <div class="flex flex-col mb-4">
-                        <label class="font-semibold">Email</label>
-                        <input name="email" class="border-1 border-gray-300 rounded-lg p-2 bg-gray-50 mt-2" type="email" required>
-                    </div>
-                </div>
-                <div class="flex flex-col mb-4">
-                    <label class="font-semibold">Mensaje</label>
-                    <textarea name="mensaje" class="border-1 border-gray-300 rounded-lg p-2 bg-gray-50 mt-2 pb-10" required></textarea>
-                </div>
-                <div class="mt-8 flex justify-center items-center">
-                    <button type="submit" class="w-[30%] bg-blue-500 text-white flex items-center justify-center p-2 rounded-lg hover:cursor-pointer ease-in-out duration-300 hover:bg-blue-600">
-                        <p>Enviar mensaje</p>
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
+			<div class="glass rounded-3xl p-6 sm:p-8" data-reveal>
+				<form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/gracias" class="flex flex-col gap-5">
+					<input type="hidden" name="form-name" value="contacto" />
+					<p class="hidden" aria-hidden="true">
+						<label>
+							No completar si sos humano:
+							<input name="bot-field" type="text" tabindex="-1" autocomplete="off" />
+						</label>
+					</p>
+
+					<div class="grid gap-5 sm:grid-cols-2">
+						<div class="flex flex-col gap-2">
+							<label for="nombre" class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">Nombre</label>
+							<input id="nombre" name="nombre" type="text" placeholder="Tu nombre" required class="field" />
+						</div>
+						<div class="flex flex-col gap-2">
+							<label for="email" class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">Email</label>
+							<input id="email" name="email" type="email" placeholder="tu@email.com" required class="field" />
+						</div>
+					</div>
+
+					<div class="flex flex-col gap-2">
+						<label for="mensaje" class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">Mensaje</label>
+						<textarea id="mensaje" name="mensaje" rows="5" placeholder="Contame qué tenés en mente..." required class="field resize-none"></textarea>
+					</div>
+
+					<button type="submit" class="btn-primary mt-2 w-full">
+						Enviar mensaje
+						<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+					</button>
+				</form>
+			</div>
+		</div>
+	</div>
 </section>

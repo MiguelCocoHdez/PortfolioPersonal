@@ -1,22 +1,80 @@
-<header id="header" class="sticky top-0 z-50 backdrop-blur-sm transition-shadow rounded-lg duration-300">
-    <div class="navegacion px-6 py-6 flex justify-center items-center gap-12">
-        <nav class="flex gap-6 sm:gap-8 md:gap-12">
-            <a href="#sobreMi" class="hover:text-blue-400">Sobre Mi</a>
-            <a href="#tecnologias" class="hover:text-blue-400">Tecnologías</a>
-            <a href="#proyectos" class="hover:text-blue-400">Proyectos</a>
-            <a href="#contacto" class="hover:text-blue-400">Contacto</a>
-        </nav>
-    </div> 
+<header id="site-header" class="fixed inset-x-0 top-0 z-50">
+	<div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+		<a href="#top" class="group flex items-center gap-3" aria-label="Inicio">
+			<span class="logo-badge">MC</span>
+			<span class="hidden font-display text-sm font-semibold tracking-tight text-white sm:block">
+				Miguel Coco
+			</span>
+		</a>
+
+		<nav class="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] px-2 py-1.5 backdrop-blur-md md:flex">
+			<a href="#proyectos" class="nav-link">Proyectos</a>
+			<a href="#tecnologias" class="nav-link">Tecnologías</a>
+			<a href="#contacto" class="nav-link">Contacto</a>
+		</nav>
+
+		<div class="flex items-center gap-3">
+			<a
+				href="/assets/CV-MiguelCocoHernandez.pdf"
+				download
+				class="btn-ghost hidden px-4 py-2 text-sm sm:inline-flex"
+			>
+				CV
+				<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+					<polyline points="7 10 12 15 17 10" />
+					<line x1="12" x2="12" y1="15" y2="3" />
+				</svg>
+			</a>
+
+			<button
+				id="menu-toggle"
+				type="button"
+				class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:bg-white/10 md:hidden"
+				aria-label="Abrir menú"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+			>
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<line x1="4" x2="20" y1="6" y2="6" />
+					<line x1="4" x2="20" y1="12" y2="12" />
+					<line x1="4" x2="20" y1="18" y2="18" />
+				</svg>
+			</button>
+		</div>
+	</div>
+
+	<div id="mobile-menu" class="mx-5 mb-4 hidden rounded-2xl border border-white/10 bg-ink/90 p-4 backdrop-blur-xl md:hidden">
+		<nav class="flex flex-col gap-1">
+			<a href="#proyectos" class="rounded-xl px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-white">Proyectos</a>
+			<a href="#tecnologias" class="rounded-xl px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-white">Tecnologías</a>
+			<a href="#contacto" class="rounded-xl px-4 py-3 text-sm text-slate-200 transition hover:bg-white/5 hover:text-white">Contacto</a>
+			<a href="/assets/CV-MiguelCocoHernandez.pdf" download class="mt-2 rounded-xl bg-white/5 px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/10">Descargar CV</a>
+		</nav>
+	</div>
 </header>
 
 <script>
-  window.addEventListener("scroll", () => {
-    const header = document.getElementById("header");
+	const header = document.getElementById('site-header')
+	const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24)
+	onScroll()
+	window.addEventListener('scroll', onScroll, { passive: true })
 
-    if (window.scrollY > 0) {
-      header?.classList.add("shadow-md"); // aplica sombra
-    } else {
-      header?.classList.remove("shadow-md"); // la quita
-    }
-  });
+	const toggle = document.getElementById('menu-toggle')
+	const menu = document.getElementById('mobile-menu')
+
+	toggle?.addEventListener('click', () => {
+		if (!menu) return
+		const willOpen = menu.classList.contains('hidden')
+		menu.classList.toggle('hidden', !willOpen)
+		toggle.setAttribute('aria-expanded', String(willOpen))
+		toggle.setAttribute('aria-label', willOpen ? 'Cerrar menú' : 'Abrir menú')
+	})
+
+	menu?.querySelectorAll('a').forEach((link) => {
+		link.addEventListener('click', () => {
+			menu.classList.add('hidden')
+			toggle?.setAttribute('aria-expanded', 'false')
+		})
+	})
 </script>
